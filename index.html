@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Geometry Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-top">
+                <div class="logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="12" cy="12" rx="10" ry="6" stroke="var(--accent-color)" stroke-width="2"
+                            fill="none" />
+                        <ellipse cx="12" cy="12" rx="6" ry="3.5" stroke="var(--text-secondary)" stroke-width="1.5"
+                            fill="none" />
+                    </svg>
+                    <h1>Tank Geometry Calculator <span class="version">v2.0</span></h1>
+                </div>
+            </div>
+            <div class="header-nav">
+                <select id="tank-type-selector" class="tank-selector">
+                    <option value="elliptical" selected>Elliptical Tank</option>
+                    <option value="cylindrical">Cylindrical Tank</option>
+                </select>
+                <nav class="tab-nav">
+                    <button class="tab-btn active" data-tab="calculator">Calculator</button>
+                    <button class="tab-btn" data-tab="optimizer">Optimizer</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <!-- CALCULATOR TAB -->
+            <section id="calculator" class="tab-pane active">
+                <!-- Column 1: Inputs -->
+                <div class="input-panel glass-panel">
+                    <h2>Input Parameters</h2>
+
+                    <!-- Elliptical Tank Inputs -->
+                    <div id="elliptical-inputs">
+                        <div class="form-group">
+                            <label for="calc-A">Major Axis Width (A) [mm]</label>
+                            <input type="number" id="calc-A" value="2200">
+                        </div>
+                        <div class="form-group">
+                            <label for="calc-B">Minor Axis Height (B) [mm]</label>
+                            <input type="number" id="calc-B" value="1500">
+                        </div>
+                    </div>
+
+                    <!-- Cylindrical Tank Inputs (hidden by default) -->
+                    <div id="cylindrical-inputs" class="hidden">
+                        <div class="form-group">
+                            <label for="calc-D">Diameter (D) [mm]</label>
+                            <input type="number" id="calc-D" value="1800">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="calc-range-mode"> Range Mode
+                        </label>
+                    </div>
+
+                    <div id="single-length-input">
+                        <div class="form-group">
+                            <label for="calc-L">Straight Length (L) [mm]</label>
+                            <input type="number" id="calc-L" value="4000">
+                        </div>
+                    </div>
+
+                    <div id="range-length-input" class="hidden">
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="calc-L-min">L Min</label>
+                                <input type="number" id="calc-L-min" value="4000">
+                            </div>
+                            <div class="form-group">
+                                <label for="calc-L-max">L Max</label>
+                                <input type="number" id="calc-L-max" value="8000">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="calc-L-step">Step [mm]</label>
+                            <input type="number" id="calc-L-step" value="500">
+                        </div>
+                        <button id="btn-run-range" class="secondary-btn">Run Range</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calc-Pf">Fill Height (Pf) [mm]</label>
+                        <input type="number" id="calc-Pf" value="800" min="0" max="1500">
+                        <input type="range" id="calc-Pf-slider" min="0" max="100" value="53" class="slider">
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="form-group">
+                        <label for="calc-Pj">Jacket Perimeter (Pj) [mm]</label>
+                        <input type="number" id="calc-Pj" value="4800">
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="calc-ts">Shell (ts) [mm]</label>
+                            <input type="number" id="calc-ts" value="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="calc-tj">Jacket (tj) [mm]</label>
+                            <input type="number" id="calc-tj" value="0.8">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Outputs + Geometry -->
+                <div class="right-panel">
+                    <!-- Output Cards - Horizontal Row -->
+                    <div class="results-row">
+                        <div class="metric-card glass-panel">
+                            <h3>Volume (L)</h3>
+                            <div class="detail-row"><span>Total:</span> <span id="c1-vol-total"
+                                    class="highlight">0</span></div>
+                            <div class="detail-row"><span>Filled:</span> <span id="c1-vol-fill"
+                                    class="highlight">0</span></div>
+                            <div class="detail-row"><span>Fill %:</span> <span id="c1-vol-pct"
+                                    class="highlight">0%</span></div>
+                        </div>
+
+                        <div class="metric-card glass-panel">
+                            <h3>Perimeter (mm)</h3>
+                            <div class="detail-row"><span>Shell:</span> <span id="c2-peri-total"
+                                    class="highlight">0</span></div>
+                            <div class="detail-row"><span>Jacket:</span> <span id="c2-peri-pj"
+                                    class="highlight">0</span></div>
+                            <div class="detail-row"><span>Wetted:</span> <span id="c2-peri-wet"
+                                    class="highlight">0</span></div>
+                        </div>
+
+                        <div class="metric-card glass-panel">
+                            <h3>Area (m²)</h3>
+                            <div class="detail-row"><span>Shell:</span> <span id="c3-area-total"
+                                    class="highlight">0.00</span></div>
+                            <div class="detail-row"><span>PJ:</span> <span id="c3-area-pj" class="highlight">0.00</span>
+                            </div>
+                            <div class="detail-row"><span>Wetted:</span> <span id="c3-area-wet"
+                                    class="highlight">0.00</span></div>
+                            <div class="detail-row"><span>% of PJ:</span> <span id="c3-area-pct-pj"
+                                    class="highlight">0%</span></div>
+                        </div>
+
+                        <div class="metric-card glass-panel">
+                            <h3>Weight (kg)</h3>
+                            <div class="detail-row"><span>Shell:</span> <span id="c4-wt-shell"
+                                    class="highlight">0</span></div>
+                            <div class="detail-row"><span>Jacket:</span> <span id="c4-wt-jacket"
+                                    class="highlight">0</span></div>
+                            <div class="detail-row"><span>Total:</span> <span id="c4-wt-total"
+                                    class="highlight">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Geometry Views - Below Outputs -->
+                    <div class="geometry-row glass-panel">
+                        <div class="viz-view">
+                            <h4>Front View</h4>
+                            <canvas id="tankCanvas"></canvas>
+                        </div>
+                        <div class="viz-view">
+                            <h4>Side View</h4>
+                            <canvas id="sideCanvas"></canvas>
+                        </div>
+                        <div class="legend">
+                            <span><span class="dot shell"></span>Shell</span>
+                            <span><span class="dot jacket"></span>Jacket</span>
+                            <span><span class="dot liquid"></span>Liquid</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Below Fold -->
+                <div class="below-fold">
+                    <div class="level-chart-panel glass-panel">
+                        <h3>Level Chart</h3>
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label>Step [mm]</label>
+                                <input type="number" id="level-step" value="50">
+                            </div>
+                            <button id="btn-level-chart" class="secondary-btn">Export CSV</button>
+                        </div>
+                    </div>
+
+                    <div class="report-panel glass-panel">
+                        <div class="report-header">
+                            <h3>Report Queue</h3>
+                            <div class="report-actions">
+                                <button id="btn-add-report" class="small-btn">Add</button>
+                                <button id="btn-export-csv" class="small-btn success">Export</button>
+                                <button id="btn-clear-report" class="small-btn danger">Clear</button>
+                            </div>
+                        </div>
+                        <div class="table-container small-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Dim (mm)</th>
+                                        <th>Vol (L)</th>
+                                        <th>Fill %</th>
+                                        <th>Wet %</th>
+                                        <th>Wt (kg)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="report-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OPTIMIZER TAB -->
+            <section id="optimizer" class="tab-pane">
+                <div class="input-panel glass-panel opt-compact">
+                    <h2>Grid Search Parameters</h2>
+
+                    <!-- Fixed Inputs - 3 Column Grid -->
+                    <div class="opt-grid-3">
+                        <!-- Elliptical: A input -->
+                        <div class="form-group opt-elliptical-input">
+                            <label>A (Major Axis) [mm]</label>
+                            <input type="number" id="opt-A" value="2200">
+                        </div>
+                        <!-- Cylindrical: D input (hidden by default) -->
+                        <div class="form-group opt-cylindrical-input hidden">
+                            <label>D (Diameter) [mm]</label>
+                            <input type="number" id="opt-D" value="1800">
+                        </div>
+                        <div class="form-group">
+                            <label>Shell Thickness [mm]</label>
+                            <input type="number" id="opt-ts" value="2">
+                        </div>
+                        <div class="form-group">
+                            <label>Jacket Thickness [mm]</label>
+                            <input type="number" id="opt-tj" value="0.8">
+                        </div>
+                        <div class="form-group">
+                            <label>Material Cost [₹/kg]</label>
+                            <input type="number" id="opt-mat-rate" value="220" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Process Cost [₹/m²]</label>
+                            <input type="number" id="opt-proc-rate" value="3500" step="100">
+                        </div>
+                    </div>
+
+                    <!-- Volume Filter - 2 Column -->
+                    <div class="opt-grid-2">
+                        <div class="form-group">
+                            <label>Volume Min [L]</label>
+                            <input type="number" id="opt-Vmin" value="11000">
+                        </div>
+                        <div class="form-group">
+                            <label>Volume Max [L]</label>
+                            <input type="number" id="opt-Vmax" value="11500">
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- Geometry Range Inputs -->
+                    <!-- B Range - Elliptical Only -->
+                    <div class="opt-range-group opt-elliptical-input">
+                        <h4>B (Height) Range</h4>
+                        <div class="opt-range-inputs">
+                            <div class="form-group"><label>Min</label><input type="number" id="opt-min-B" value="1200">
+                            </div>
+                            <div class="form-group"><label>Max</label><input type="number" id="opt-max-B" value="1800">
+                            </div>
+                            <div class="form-group"><label>Step</label><input type="number" id="opt-step-B" value="25">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="opt-range-group">
+                        <h4>L (Length) Range</h4>
+                        <div class="opt-range-inputs">
+                            <div class="form-group"><label>Min</label><input type="number" id="opt-min-L" value="2000">
+                            </div>
+                            <div class="form-group"><label>Max</label><input type="number" id="opt-max-L" value="6000">
+                            </div>
+                            <div class="form-group"><label>Step</label><input type="number" id="opt-step-L" value="50">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillow Jacket Width Range (Optimizer Only) -->
+                    <div class="opt-range-group">
+                        <h4>Pillow Jacket Width (Optimizer Only)</h4>
+                        <div class="opt-range-inputs">
+                            <div class="form-group"><label>Min</label><input type="number" id="opt-min-Pj" value="2500">
+                            </div>
+                            <div class="form-group"><label>Max</label><input type="number" id="opt-max-Pj" value="4500">
+                            </div>
+                            <div class="form-group"><label>Step</label><input type="number" id="opt-step-Pj"
+                                    value="250">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+                    <button id="btn-optimize" class="primary-btn">Run Grid Search</button>
+                    <div id="opt-status" class="status-msg">Ready</div>
+                </div>
+
+                <div class="output-panel">
+                    <div class="glass-panel table-container" style="flex: 1;">
+                        <div class="report-header">
+                            <h3>Results (Ranked by Percentile)</h3>
+                            <button id="btn-export-opt" class="small-btn success">Export CSV</button>
+                        </div>
+                        <table id="opt-results-table" class="sortable-table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="rank">Rank</th>
+                                    <th data-sort="B">B/D (mm)</th>
+                                    <th data-sort="L">L (mm)</th>
+                                    <th data-sort="Pj">PJ (mm)</th>
+                                    <th data-sort="vol">Vol (L)</th>
+                                    <th data-sort="pjArea">PJ Area (m²)</th>
+                                    <th data-sort="wettedArea">Wetted (m²)</th>
+                                    <th data-sort="weight">Wt (kg)</th>
+                                    <th data-sort="cost">Cost (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="opt-results-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="glass-panel chart-container">
+                        <canvas id="optChart"></canvas>
+                    </div>
+                </div>
+    </div>
+    </section>
+    </main>
+    </div>
+
+    <script src="math_utils.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

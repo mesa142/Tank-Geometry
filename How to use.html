@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Geometry Calculator - Technical Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #764ba2;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-left: 5px solid #764ba2;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        h4 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            line-height: 1.4;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #c7254e;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .important {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        ul,
+        ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 30px 0;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            color: #764ba2;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 10px;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .check {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .cross {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 40px 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Tank Geometry Calculator & Optimizer</h1>
+        <div class="subtitle">Technical Documentation</div>
+        <p><strong>Version:</strong> 3.0 | <strong>Last Updated:</strong> February 2026 | <strong>Intended
+                Audience:</strong> Process Engineers, Thermal Designers, Equipment Specifiers</p>
+
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#introduction">1. Introduction</a></li>
+                <li><a href="#overview">2. Tool Overview</a></li>
+                <li><a href="#inputs">3. Input Parameters</a></li>
+                <li><a href="#outputs">4. Output Parameters</a></li>
+                <li><a href="#usage">5. Calculator Usage</a></li>
+                <li><a href="#level-chart">6. Level Chart & Filling Analysis</a></li>
+                <li><a href="#optimizer">7. Optimizer Philosophy</a></li>
+                <li><a href="#csv">8. Optimizer Outputs & CSV Reports</a></li>
+                <li><a href="#assumptions">9. Engineering Assumptions & Limitations</a></li>
+                <li><a href="#visuals">10. Visual Aids</a></li>
+                <li><a href="#conclusion">11. Conclusion</a></li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2 id="introduction">1. Introduction</h2>
+
+        <h3>1.1 Purpose</h3>
+        <p>The Tank Geometry Calculator is a precision engineering tool for analyzing horizontal jacketed tanks. It
+            calculates geometric properties, thermal contact areas, and provides design optimization for process
+            vessels.</p>
+
+        <h3>1.2 Problems Solved</h3>
+
+        <h4>Volume Calculation</h4>
+        <ul>
+            <li>Accurate volume computation at any fill level</li>
+            <li>Volume-to-height relationship tables</li>
+            <li>Liquid inventory management</li>
+        </ul>
+
+        <h4>Wetted Area Analysis</h4>
+        <ul>
+            <li>Shell area in contact with liquid</li>
+            <li>Critical for heat transfer design</li>
+            <li>Thermal jacket performance evaluation</li>
+        </ul>
+
+        <h4>Pillow Jacket Coverage</h4>
+        <ul>
+            <li>Minimum liquid volume for full jacket utilization</li>
+            <li>Coverage percentage at various fill levels</li>
+            <li>Jacket sizing verification</li>
+        </ul>
+
+        <h4>Design Optimization</h4>
+        <ul>
+            <li>Multi-parameter comparison (geometry, cost, weight)</li>
+            <li>Batch analysis across parameter ranges</li>
+            <li>Percentile-based ranking system</li>
+        </ul>
+
+        <h3>1.3 Supported Tank Geometries</h3>
+
+        <h4>Elliptical Horizontal Tank</h4>
+        <ul>
+            <li>Major axis (A) and minor axis (B) define cross-section</li>
+            <li>Common in pharmaceutical and food processing</li>
+            <li>Better structural efficiency for pressure vessels</li>
+        </ul>
+
+        <h4>Cylindrical Horizontal Tank</h4>
+        <ul>
+            <li>Single diameter (D) defines circular cross-section</li>
+            <li>Standard in chemical processing</li>
+            <li>Simpler fabrication and cost estimation</li>
+        </ul>
+
+        <h3>1.4 Typical Use Cases</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Application</th>
+                    <th>Requirement</th>
+                    <th>Tool Capability</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Thermal Design</strong></td>
+                    <td>Calculate heat transfer area at operating level</td>
+                    <td>Wetted area at any fill height</td>
+                </tr>
+                <tr>
+                    <td><strong>Jacket Optimization</strong></td>
+                    <td>Minimize jacket width while maintaining coverage</td>
+                    <td>100% coverage volume calculation</td>
+                </tr>
+                <tr>
+                    <td><strong>Cost Comparison</strong></td>
+                    <td>Compare multiple geometries for same capacity</td>
+                    <td>Optimizer with cost ranking</td>
+                </tr>
+                <tr>
+                    <td><strong>Procurement</strong></td>
+                    <td>Generate vendor specification sheets</td>
+                    <td>CSV export with full geometry</td>
+                </tr>
+                <tr>
+                    <td><strong>Process Design</strong></td>
+                    <td>Volume vs level curves for control</td>
+                    <td>Level chart generation</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2 id="overview">2. Tool Overview</h2>
+
+        <h3>2.1 Functional Blocks</h3>
+
+        <pre>
+┌─────────────┐
+│   INPUTS    │ ──┐
+│ Geometry    │   │
+│ Materials   │   │
+│ Jacket      │   │
+└─────────────┘   │
+                  ▼
+            ┌──────────────────┐
+            │ CALCULATION      │
+            │ ENGINE           │
+            │                  │
+            │ • Volume         │
+            │ • Wetted Area    │
+            │ • Coverage %     │
+            │ • Weight & Cost  │
+            └──────────────────┘
+                  │
+        ┌─────────┴─────────┐
+        ▼                   ▼
+┌──────────────┐    ┌──────────────┐
+│ RESULTS      │    │ OPTIMIZER    │
+│ • Summary    │    │ • Grid Search│
+│ • Level Chart│    │ • Ranking    │
+│ • Drawings   │    │ • Comparison │
+└──────────────┘    └──────────────┘
+        │                   │
+        └─────────┬─────────┘
+                  ▼
+          ┌──────────────┐
+          │ CSV EXPORT   │
+          │ • Report     │
+          │ • Level Data │
+          │ • Optimizer  │
+          └──────────────┘
+</pre>
+
+        <h3>2.2 Block Descriptions</h3>
+
+        <p><strong>Geometry Calculator:</strong> Single-point calculation for specific tank dimensions with real-time
+            results update and visual cross-section representation.</p>
+
+        <p><strong>Level / Filling Analysis:</strong> Volume at incremental fill heights, generates complete fill table,
+            exports as CSV for control systems.</p>
+
+        <p><strong>Wetted Perimeter & Area Calculation:</strong> Uses numerical integration (elliptical) or analytical
+            (cylindrical), enforces physical constraint: wetted area ≤ jacket area.</p>
+
+        <p><strong>Pillow Jacket Coverage Logic:</strong> Inverse solver calculates height for 100% coverage
+            deterministically, provides minimum operating volume.</p>
+
+        <p><strong>Optimizer:</strong> Multi-dimensional grid search with early rejection of invalid geometries and
+            percentile ranking across multiple criteria.</p>
+
+        <p><strong>Report Queue & CSV Export:</strong> Batch multiple cases for comparison with tank-type-aware headers
+            and professional format for management review.</p>
+
+        <hr>
+
+        <h2 id="inputs">3. Input Parameters</h2>
+
+        <h3>3.1 Common Inputs (Both Tank Types)</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Symbol</th>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Engineering Significance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tank Length</strong></td>
+                    <td>L</td>
+                    <td>mm</td>
+                    <td>Straight length of cylindrical section</td>
+                    <td>Determines total volume; excludes dished ends</td>
+                </tr>
+                <tr>
+                    <td><strong>Fill Height</strong></td>
+                    <td>Pf</td>
+                    <td>mm</td>
+                    <td>Liquid level from bottom</td>
+                    <td>Measured vertically; affects wetted area</td>
+                </tr>
+                <tr>
+                    <td><strong>Pillow Jacket Perimeter</strong></td>
+                    <td>Pj</td>
+                    <td>mm</td>
+                    <td>Perimetric width of jacket</td>
+                    <td>Circumferential coverage around tank</td>
+                </tr>
+                <tr>
+                    <td><strong>Shell Thickness</strong></td>
+                    <td>ts</td>
+                    <td>mm</td>
+                    <td>Vessel wall thickness</td>
+                    <td>For weight calculation; typically 2-6 mm</td>
+                </tr>
+                <tr>
+                    <td><strong>Jacket Thickness</strong></td>
+                    <td>tj</td>
+                    <td>mm</td>
+                    <td>Pillow jacket wall thickness</td>
+                    <td>Typically 0.8-2 mm</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.2 Elliptical Tank–Specific Inputs</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Symbol</th>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Engineering Significance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Major Axis Width</strong></td>
+                    <td>A</td>
+                    <td>mm</td>
+                    <td>Horizontal width of ellipse</td>
+                    <td>Larger dimension; affects volume</td>
+                </tr>
+                <tr>
+                    <td><strong>Minor Axis Height</strong></td>
+                    <td>B</td>
+                    <td>mm</td>
+                    <td>Vertical height of ellipse</td>
+                    <td>Smaller dimension; defines fill range (0 to B)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            <strong>Note:</strong> Typical Ratios - A/B ranges from 1.3 to 2.0 for pressure vessels.
+        </div>
+
+        <h3>3.3 Cylindrical Tank–Specific Inputs</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Symbol</th>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Engineering Significance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Diameter</strong></td>
+                    <td>D</td>
+                    <td>mm</td>
+                    <td>Internal diameter of cylinder</td>
+                    <td>Defines both width and height; fill range (0 to D)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            <strong>Note:</strong> Standard Sizes - Common diameters are 1000, 1500, 1800, 2000, 2500 mm.
+        </div>
+
+        <h3>3.4 Optimizer-Specific Inputs</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Symbol</th>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Engineering Significance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Volume Min</strong></td>
+                    <td>Vmin</td>
+                    <td>L</td>
+                    <td>Lower volume bound</td>
+                    <td>Optimizer filters designs below this</td>
+                </tr>
+                <tr>
+                    <td><strong>Volume Max</strong></td>
+                    <td>Vmax</td>
+                    <td>L</td>
+                    <td>Upper volume bound</td>
+                    <td>Optimizer filters designs above this</td>
+                </tr>
+                <tr>
+                    <td><strong>Material Rate</strong></td>
+                    <td>—</td>
+                    <td>₹/kg</td>
+                    <td>Cost per kg of SS304</td>
+                    <td>Typically 180-250 ₹/kg</td>
+                </tr>
+                <tr>
+                    <td><strong>Process Rate</strong></td>
+                    <td>—</td>
+                    <td>₹/m²</td>
+                    <td>Fabrication cost per m² of jacket</td>
+                    <td>Typically 3000-4500 ₹/m²</td>
+                </tr>
+                <tr>
+                    <td><strong>Geometry Range (B, L, Pj)</strong></td>
+                    <td>—</td>
+                    <td>mm</td>
+                    <td>Min/Max/Step for each variable</td>
+                    <td>Defines grid search space</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2 id="outputs">4. Output Parameters</h2>
+
+        <h3>4.1 Capacity & Geometry Outputs</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Output</th>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Use Case</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Total Volume</strong></td>
+                    <td>L</td>
+                    <td>Maximum tank capacity (100% fill)</td>
+                    <td>Inventory planning, sizing</td>
+                </tr>
+                <tr>
+                    <td><strong>Filled Volume</strong></td>
+                    <td>L</td>
+                    <td>Volume at current fill height (Pf)</td>
+                    <td>Process control setpoint</td>
+                </tr>
+                <tr>
+                    <td><strong>Fill Percentage</strong></td>
+                    <td>%</td>
+                    <td>(Filled Volume / Total Volume) × 100</td>
+                    <td>Level monitoring</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Shell Perimeter</strong></td>
+                    <td>mm</td>
+                    <td>Full circumference of cross-section</td>
+                    <td>Structural design</td>
+                </tr>
+                <tr>
+                    <td><strong>Wetted Perimeter</strong></td>
+                    <td>mm</td>
+                    <td>Arc length in contact with liquid</td>
+                    <td>Heat transfer calculation</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>4.2 Wetted Parameters (Critical for Thermal Design)</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Output</th>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Physical Constraint</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Wetted Shell Area</strong></td>
+                    <td>m²</td>
+                    <td>Shell area in contact with liquid</td>
+                    <td><strong>≤ Total Pillow Jacket Area</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>PJ Wetted Area</strong></td>
+                    <td>m²</td>
+                    <td>Jacket area actually wetted</td>
+                    <td>min(Wetted Shell Area, Total PJ Area)</td>
+                </tr>
+                <tr>
+                    <td><strong>% Wetted / PJ</strong></td>
+                    <td>%</td>
+                    <td>Coverage percentage</td>
+                    <td><strong>≤ 100%</strong> (enforced by capping)</td>
+                </tr>
+                <tr>
+                    <td><strong>Height for 100% PJ</strong></td>
+                    <td>mm</td>
+                    <td>Fill level for full jacket coverage</td>
+                    <td>From inverse solver</td>
+                </tr>
+                <tr>
+                    <td><strong>Volume for 100% PJ</strong></td>
+                    <td>L</td>
+                    <td>Liquid volume at full coverage</td>
+                    <td>Minimum operating volume</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="important">
+            <strong>Engineering Note:</strong> The tool enforces physical constraints. If calculated wetted area exceeds
+            jacket area, it is capped using:
+            <br><br>
+            <code>Wetted Area = MIN(Calculated Wetted Area, Total Pillow Jacket Area)</code>
+            <br><br>
+            This prevents physically impossible results where coverage exceeds 100%.
+        </div>
+
+        <h3>4.3 Weight & Cost Outputs</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Output</th>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Calculation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Shell Weight</strong></td>
+                    <td>kg</td>
+                    <td>Weight of tank shell</td>
+                    <td>Shell Volume × 8000 kg/m³ (SS304)</td>
+                </tr>
+                <tr>
+                    <td><strong>Jacket Weight</strong></td>
+                    <td>kg</td>
+                    <td>Weight of pillow jacket</td>
+                    <td>Jacket Volume × 8000 kg/m³</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Weight</strong></td>
+                    <td>kg</td>
+                    <td>Shell + Jacket</td>
+                    <td>For logistics and structural support</td>
+                </tr>
+                <tr>
+                    <td><strong>Material Cost</strong></td>
+                    <td>₹</td>
+                    <td>Raw material cost</td>
+                    <td>Weight × Material Rate</td>
+                </tr>
+                <tr>
+                    <td><strong>Process Cost</strong></td>
+                    <td>₹</td>
+                    <td>Fabrication cost</td>
+                    <td>PJ Area × Process Rate</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Cost</strong></td>
+                    <td>₹</td>
+                    <td>Material + Process</td>
+                    <td>For budget estimation</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            <strong>Material:</strong> SS304 (density = 8000 kg/m³) is assumed throughout.
+        </div>
+
+        <hr>
+
+        <h2 id="usage">5. Calculator Usage – Step-by-Step Guide</h2>
+
+        <h3>Step 1: Select Tank Geometry</h3>
+        <p>Use dropdown at top: <strong>Elliptical Tank</strong> or <strong>Cylindrical Tank</strong>. Input fields
+            adapt automatically.</p>
+
+        <h3>Step 2: Enter Geometric Parameters</h3>
+
+        <p><strong>For Elliptical:</strong></p>
+        <ol>
+            <li>Enter <strong>A</strong> (Major Axis Width) in mm</li>
+            <li>Enter <strong>B</strong> (Minor Axis Height) in mm</li>
+            <li>Enter <strong>L</strong> (Tank Length) in mm</li>
+        </ol>
+
+        <p><strong>For Cylindrical:</strong></p>
+        <ol>
+            <li>Enter <strong>D</strong> (Diameter) in mm</li>
+            <li>Enter <strong>L</strong> (Tank Length) in mm</li>
+        </ol>
+
+        <h3>Step 3: Set Fill Height</h3>
+        <ul>
+            <li>Enter <strong>Pf</strong> (Fill Height) in mm</li>
+            <li>Use slider for quick adjustment</li>
+            <li>Range: 0 to B (elliptical) or 0 to D (cylindrical)</li>
+        </ul>
+
+        <h3>Step 4: Enter Pillow Jacket Details</h3>
+        <ol>
+            <li><strong>Pj</strong> (Jacket Perimeter/Width) in mm</li>
+            <li><strong>ts</strong> (Shell Thickness) in mm – typically 2 mm</li>
+            <li><strong>tj</strong> (Jacket Thickness) in mm – typically 0.8 mm</li>
+        </ol>
+
+        <h3>Step 5: Review Results</h3>
+        <p><strong>Volume Card:</strong> Total capacity, current fill volume, fill percentage</p>
+        <p><strong>Perimeter Card:</strong> Shell perimeter, jacket perimeter, wetted perimeter at current fill</p>
+        <p><strong>Area Card:</strong> Shell area, PJ area, wetted area (critical for heat transfer), % Wetted / PJ
+            (coverage indicator)</p>
+        <p><strong>Weight Card:</strong> Shell, jacket, and total weight for structural and logistics planning</p>
+
+        <h3>Step 6: Generate Level Chart (Optional)</h3>
+        <ol>
+            <li>Set <strong>Step</strong> size (typically 50 mm)</li>
+            <li>Click <strong>Export CSV</strong> under Level Chart</li>
+            <li>Generates complete volume-vs-height table</li>
+        </ol>
+
+        <h3>Step 7: Add to Report Queue</h3>
+        <ol>
+            <li>Click <strong>Add</strong> button under Report Queue</li>
+            <li>Case appears in table with key metrics</li>
+            <li>Repeat for multiple tank configurations</li>
+        </ol>
+
+        <h3>Step 8: Export CSV</h3>
+        <ul>
+            <li><strong>Report Queue CSV:</strong> Selected cases comparison</li>
+            <li><strong>Level Chart CSV:</strong> Full fill table for one tank</li>
+            <li><strong>Optimizer CSV:</strong> Full grid search results</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="level-chart">6. Level Chart & Filling Analysis</h2>
+
+        <h3>6.1 What the Level Chart Represents</h3>
+        <p>The level chart is a <strong>volume-versus-height lookup table</strong> that shows how liquid volume changes
+            as the tank fills from empty to full.</p>
+
+        <h3>6.2 How Volume Changes with Height</h3>
+        <p><strong>Non-Linear Relationship:</strong></p>
+        <ul>
+            <li>Volume increases <strong>slowly</strong> at low fill (narrow cross-section)</li>
+            <li>Volume increases <strong>rapidly</strong> at mid-fill (widest cross-section)</li>
+            <li>Volume increases <strong>slowly</strong> again near full (narrow top)</li>
+        </ul>
+        <p>This is due to the <strong>elliptical/circular geometry</strong>. The curve is <strong>not linear</strong>.
+        </p>
+
+        <h3>6.3 Importance for Heat Transfer Design</h3>
+
+        <h4>Use Case 1: Heating Application</h4>
+        <ul>
+            <li>You need to heat liquid to 80°C</li>
+            <li>Operating volume is 6000 L (~50% fill for this tank)</li>
+            <li>Check <strong>Wetted Area</strong> at 50% fill</li>
+            <li>If wetted area < required heat transfer area, increase Pj or change geometry</li>
+        </ul>
+
+        <h4>Use Case 2: Cooling Application</h4>
+        <ul>
+            <li>Maximum cooling duty occurs at maximum fill</li>
+            <li>Check <strong>% Wetted/PJ</strong> at operating level</li>
+            <li>If coverage is only 60%, you're wasting 40% of your jacket investment</li>
+        </ul>
+
+        <h4>Use Case 3: Process Control</h4>
+        <ul>
+            <li>Level chart CSV can be imported into PLC/DCS</li>
+            <li>Provides accurate volume measurement from level sensor</li>
+            <li>Eliminates linearization errors</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="optimizer">7. Optimizer Philosophy (Design Comparison Engine)</h2>
+
+        <h3>7.1 Why Optimization is Needed</h3>
+        <p><strong>Problem:</strong> For a given capacity (e.g., 11,000 L), there are <strong>infinite
+                combinations</strong> of geometry (A, B, L) and jacket width (Pj) that can achieve this volume.</p>
+
+        <p><strong>Questions:</strong></p>
+        <ul>
+            <li>Which combination has the lowest cost?</li>
+            <li>Which maximizes thermal contact area?</li>
+            <li>Which is lightest for structural support?</li>
+            <li>Which uses jacket material most efficiently?</li>
+        </ul>
+
+        <p><strong>Solution:</strong> The optimizer performs a <strong>grid search</strong> across parameter ranges and
+            ranks designs based on multiple criteria.</p>
+
+        <h3>7.2 What "Good Design" Means</h3>
+        <p>The optimizer evaluates each design on <strong>4 criteria</strong>:</p>
+
+        <ol>
+            <li><strong>Maximize Total Pillow Jacket Area</strong> - Larger jacket area = better heat transfer
+                capability</li>
+            <li><strong>Maximize Wetted Area at 50% Volume</strong> - More wetted area at operating level = more
+                efficient heating/cooling</li>
+            <li><strong>Minimize Total Cost</strong> - Material cost + Process cost</li>
+            <li><strong>Minimize Total Weight</strong> - Lighter tank = cheaper structural support, easier installation
+            </li>
+        </ol>
+
+        <h3>7.3 Percentile Ranking Logic</h3>
+        <p>Each design is scored on all 4 criteria, then <strong>percentile ranks</strong> are calculated:</p>
+
+        <ol>
+            <li><strong>Rank Each Criterion</strong> - For "minimize" criteria (cost, weight): Lower value = higher
+                rank. For "maximize" criteria (area): Higher value = higher rank</li>
+            <li><strong>Calculate Percentile</strong> - Each criterion gets a 0-100 percentile score</li>
+            <li><strong>Average Percentiles</strong> - Overall rank = Average of all 4 percentile scores</li>
+            <li><strong>Sort by Overall Rank</strong> - Top-ranked design (highest percentile) appears first</li>
+        </ol>
+
+        <h3>7.4 Interpreting Percentile Rank</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Percentile</th>
+                    <th>Interpretation</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>90-100%</strong></td>
+                    <td>Excellent design, top 10%</td>
+                    <td>Strong candidate for selection</td>
+                </tr>
+                <tr>
+                    <td><strong>70-89%</strong></td>
+                    <td>Good design, above average</td>
+                    <td>Worth detailed review</td>
+                </tr>
+                <tr>
+                    <td><strong>50-69%</strong></td>
+                    <td>Average design</td>
+                    <td>Consider if constraints require it</td>
+                </tr>
+                <tr>
+                    <td><strong>Below 50%</strong></td>
+                    <td>Below average</td>
+                    <td>Likely not competitive</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            <strong>Important:</strong> A rank of 85% doesn't mean "85% efficient" – it means this design performs
+            better than 85% of all evaluated combinations.
+        </div>
+
+        <h3>7.5 Early Rejection (Performance Optimization)</h3>
+        <p>To avoid wasting time on impossible designs, the optimizer uses <strong>early rejection</strong>:</p>
+
+        <pre>
+Before full calculation:
+  Estimate max possible volume for this (B, L) or (D, L)
+  
+  IF estimated volume < Vmin OR estimated volume > Vmax:
+     SKIP this combination entirely
+</pre>
+
+        <div class="success">
+            <strong>Result:</strong> ~87% of combinations are skipped, making the optimizer <strong>7× faster</strong>.
+        </div>
+
+        <hr>
+
+        <h2 id="csv">8. Optimizer Outputs & CSV Reports</h2>
+
+        <h3>8.1 Optimizer Result Table Columns</h3>
+        <p>The optimizer displays <strong>top 30 designs</strong> in the UI table with key metrics including rank,
+            geometry, volume, areas, weight, and cost.</p>
+
+        <h3>8.2 Using CSV for Stakeholders</h3>
+
+        <h4>For Design Review (Engineers):</h4>
+        <ul>
+            <li>Import CSV into Excel</li>
+            <li>Create pivot tables for sensitivity analysis</li>
+            <li>Generate cost vs performance charts</li>
+            <li>Identify optimal design window</li>
+        </ul>
+
+        <h4>For Management Approval:</h4>
+        <ul>
+            <li>Filter to show only top 5 designs</li>
+            <li>Highlight cost savings vs baseline</li>
+            <li>Show weight reduction benefits</li>
+            <li>Present as recommendation table</li>
+        </ul>
+
+        <h4>For Vendor Discussions:</h4>
+        <ul>
+            <li>Export selected design(s)</li>
+            <li>CSV includes full specification (geometry, materials, jacket)</li>
+            <li>Vendor can quote directly from these dimensions</li>
+            <li>Eliminates specification errors</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="assumptions">9. Engineering Assumptions & Limitations</h2>
+
+        <h3>9.1 Geometric Assumptions</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Assumption</th>
+                    <th>Implication</th>
+                    <th>Validity</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Horizontal orientation</strong></td>
+                    <td>Liquid surface is horizontal plane</td>
+                    <td>Does not apply to vertical or inclined tanks</td>
+                </tr>
+                <tr>
+                    <td><strong>Uniform cross-section</strong></td>
+                    <td>Same ellipse/circle along entire length</td>
+                    <td>Excludes tapered vessels</td>
+                </tr>
+                <tr>
+                    <td><strong>No dished ends</strong></td>
+                    <td>Volume calculation is for straight section only</td>
+                    <td>Dish volume must be added separately</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>9.2 What the Tool Does and Does NOT Do</h3>
+
+        <div class="success">
+            <strong>What the tool DOES:</strong>
+            <ul>
+                <li>Geometric volume and area calculations</li>
+                <li>Weight estimation based on specified thicknesses</li>
+                <li>Cost estimation from user-provided rates</li>
+                <li>Comparative ranking across geometries</li>
+            </ul>
+        </div>
+
+        <div class="important">
+            <strong>What the tool DOES NOT do:</strong>
+            <ul>
+                <li>Structural stress analysis (use FEA for pressure calculations)</li>
+                <li>Thermal simulation (use CFD for heat transfer coefficients)</li>
+                <li>Fluid dynamics (mixing, flow patterns)</li>
+                <li>Nozzle, manway, or attachment effects</li>
+                <li>Dished end volume (add separately)</li>
+                <li>Internal baffles or coils</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2 id="visuals">10. Visual Aids</h2>
+
+        <h3>10.1 Tank Geometry Comparison</h3>
+
+        <pre>
+ELLIPTICAL TANK (Front View)
+    
+       A (Major Axis)
+    ◄──────────────►
+  ┌─────────────────┐  ▲
+ ╱                   ╲ │
+│          ○          │ B (Minor Axis)
+ ╲                   ╱ │
+  └─────────────────┘  ▼
+
+CYLINDRICAL TANK (Front View)
+
+       D (Diameter)
+    ◄──────────────►
+  ┌─────────────────┐  ▲
+  │                 │  │
+  │        ○        │  D
+  │                 │  │
+  └─────────────────┘  ▼
+</pre>
+
+        <h3>10.2 Liquid Fill Illustration</h3>
+
+        <pre>
+PARTIALLY FILLED TANK
+
+Front View:     │
+         ┌──────┴──────┐
+        ╱               ╲
+       │  Air (empty)    │
+    ───┼─────────────────┼───  ← Pf (Fill Height)
+       │▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓│
+        ╲▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓╱
+         └───────────────┘
+         ◄─────────►
+         Wetted Perim
+</pre>
+
+        <hr>
+
+        <h2 id="conclusion">11. Conclusion</h2>
+
+        <h3>11.1 Tool Capabilities Summary</h3>
+
+        <div class="success">
+            <p>The Tank Geometry Calculator provides:</p>
+            <ul>
+                <li><span class="check">✓</span> Accurate geometric calculations for elliptical and cylindrical tanks
+                </li>
+                <li><span class="check">✓</span> Physical constraint enforcement (wetted area ≤ jacket area, coverage ≤
+                    100%)</li>
+                <li><span class="check">✓</span> Inverse solver for 100% jacket coverage volume</li>
+                <li><span class="check">✓</span> High-speed optimizer with intelligent early rejection (7× faster)</li>
+                <li><span class="check">✓</span> Comprehensive CSV exports for design documentation</li>
+                <li><span class="check">✓</span> Professional reporting suitable for management and vendor review</li>
+            </ul>
+        </div>
+
+        <h3>11.2 Recommended Workflow</h3>
+
+        <h4>For Single Tank Design:</h4>
+        <ol>
+            <li>Define capacity requirement (volume)</li>
+            <li>Select tank type (elliptical/cylindrical)</li>
+            <li>Enter estimated geometry</li>
+            <li>Check "Volume for 100% PJ" – ensure it's less than operating volume</li>
+            <li>Adjust Pj if needed</li>
+            <li>Export to report queue</li>
+            <li>Generate CSV for records</li>
+        </ol>
+
+        <h4>For Design Comparison:</h4>
+        <ol>
+            <li>Define volume range (e.g., 11,000 - 11,500 L)</li>
+            <li>Set geometry ranges (B/D, L, Pj)</li>
+            <li>Enter cost rates (material, process)</li>
+            <li>Run optimizer</li>
+            <li>Review top 10 designs</li>
+            <li>Export CSV</li>
+            <li>Perform detailed analysis in Excel</li>
+            <li>Select optimal design</li>
+            <li>Generate specification for procurement</li>
+        </ol>
+
+        <h3>11.3 Best Practices</h3>
+
+        <ul>
+            <li><span class="check">✓</span> Always validate your assumptions (horizontal orientation, no dish volume)
+            </li>
+            <li><span class="check">✓</span> Check coverage percentage at your operating fill level</li>
+            <li><span class="check">✓</span> Use optimizer for multi-criteria decisions, not single-point calculations
+            </li>
+            <li><span class="check">✓</span> Document design basis – keep CSV exports for traceability</li>
+            <li><span class="check">✓</span> Run validation tests after any code modifications</li>
+            <li><span class="check">✓</span> Consider fabricator constraints – not all optimized geometries may be
+                practical</li>
+        </ul>
+
+        <hr>
+
+        <div style="text-align: center; padding: 30px; background: #f8f9fa; border-radius: 5px; margin-top: 40px;">
+            <p style="font-size: 0.9em; color: #666;"><strong>Document End</strong></p>
+            <p style="font-size: 0.9em; color: #666;">Tank Geometry Calculator & Optimizer v3.0 | February 2026</p>
+            <p style="font-size: 0.9em; color: #666;">For technical support or feature requests, contact the process
+                engineering team.</p>
+        </div>
+
+    </div>
+</body>
+
+</html>
